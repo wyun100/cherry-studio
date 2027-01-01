@@ -660,14 +660,7 @@ export type RendererPersistCacheSchema = {
   // Durable model-check evidence (#18967): one record per (provider, model, endpoint, capability,
   // credential) tuple, bounded by the writer. Regenerable display evidence, not a setting, so a
   // local cache reset may drop it - a normal restart must not.
-  'feature.model_check.evidence': Array<{
-    tuple: string
-    identity: Record<string, string | number | boolean | null>
-    outcome: 'passed' | 'failed' | 'skipped'
-    checkedAt: number
-    latencyMs?: number
-    failureCategory?: string
-  }>
+  'feature.model_check.evidence': CacheValueTypes.ModelCheckEvidenceRecord[]
 }
 
 const DEFAULT_SIDEBAR_ICON_WIDTH = 48

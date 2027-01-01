@@ -10,6 +10,8 @@
  */
 
 /** Bumped when the probe's fixed inputs change, so older evidence reads as stale rather than valid. */
+import type * as CacheValueTypes from '@shared/data/cache/cacheValueTypes'
+
 export const MODEL_CHECK_PROBE_CONTRACT_VERSION = 1
 
 /** Retention cap. Eviction is loss of evidence, never a success signal. */
@@ -35,32 +37,9 @@ export interface ModelCheckConfigurationInput {
   supportsStreaming?: boolean
 }
 
-export interface ModelCheckConfigurationIdentity {
-  probeContractVersion: number
-  providerId: string
-  modelId: string
-  wireModelId: string | null
-  endpointType: string
-  endpointUrl: string | null
-  capability: string
-  credentialReference: string | null
-  credentialRevision: string | null
-  endpointRevision: string | null
-  supportsStreaming: boolean
-}
-
-export interface ModelCheckEvidenceRecord {
-  /** Stable key of the identity this record was gathered against. */
-  tuple: string
-  identity: ModelCheckConfigurationIdentity
-  outcome: ModelCheckOutcome
-  /** Epoch milliseconds. */
-  checkedAt: number
-  /** Successful latency only; a failed check carries none. */
-  latencyMs?: number
-  /** Failure category from the error classifier. Never raw error text. */
-  failureCategory?: string
-}
+/** The identity shape lives with the cache value types so the stored record and this module cannot drift. */
+export type ModelCheckConfigurationIdentity = CacheValueTypes.ModelCheckEvidenceIdentity
+export type ModelCheckEvidenceRecord = CacheValueTypes.ModelCheckEvidenceRecord
 
 const SECRET_QUERY_KEY = /^(token|access_?token|api_?key|key|secret|password|passwd|sig|signature|auth|credential)$/i
 
